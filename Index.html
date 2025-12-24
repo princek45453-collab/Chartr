@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chartr – Bus Booking</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f8;
+}
+header{
+    background:#0f3cc9;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+.search-box{
+    background:white;
+    margin:15px;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+.search-box input,button{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    font-size:16px;
+}
+button{
+    background:#0f3cc9;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.bus-list{
+    margin:15px;
+}
+.bus{
+    background:white;
+    padding:15px;
+    margin-bottom:12px;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+.bus h3{
+    margin:0;
+}
+.price{
+    color:green;
+    font-weight:bold;
+    font-size:18px;
+}
+.seat{
+    background:#e9ecef;
+    padding:6px 10px;
+    margin:5px;
+    display:inline-block;
+    border-radius:4px;
+    cursor:pointer;
+}
+.seat.selected{
+    background:#0f3cc9;
+    color:white;
+}
+#summary{
+    background:white;
+    padding:15px;
+    margin:15px;
+    border-radius:8px;
+    display:none;
+}
+footer{
+    text-align:center;
+    padding:10px;
+    font-size:14px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>CHARTR</header>
+
+<div class="search-box">
+    <input type="text" id="from" placeholder="From (e.g. Delhi)">
+    <input type="text" id="to" placeholder="To (e.g. Jaipur)">
+    <input type="date" id="date">
+    <button onclick="searchBus()">Search Buses</button>
+</div>
+
+<div class="bus-list" id="busList"></div>
+
+<div id="summary">
+    <h3>Booking Summary</h3>
+    <p id="summaryText"></p>
+    <button onclick="alert('Booking Confirmed (Demo)')">Confirm Booking</button>
+</div>
+
+<footer>Chartr Clone – Frontend Demo</footer>
+
+<script>
+const buses = [
+    {name:"Chartr Express", time:"06:00 AM", price:499},
+    {name:"Chartr Sleeper", time:"09:30 AM", price:699},
+    {name:"Chartr Luxury", time:"08:00 PM", price:999}
+];
+
+function searchBus(){
+    const list = document.getElementById("busList");
+    list.innerHTML="";
+    buses.forEach((bus,i)=>{
+        const div=document.createElement("div");
+        div.className="bus";
+        div.innerHTML=`
+            <h3>${bus.name}</h3>
+            <p>Departure: ${bus.time}</p>
+            <p class="price">₹${bus.price}</p>
+            <div id="seats${i}"></div>
+            <button onclick="book(${i})">Book Seat</button>
+        `;
+        list.appendChild(div);
+
+        const seatDiv=document.getElementById(`seats${i}`);
+        for(let s=1;s<=6;s++){
+            const seat=document.createElement("div");
+            seat.className="seat";
+            seat.innerText="Seat "+s;
+            seat.onclick=()=>seat.classList.toggle("selected");
+            seatDiv.appendChild(seat);
+        }
+    });
+}
+
+function book(i){
+    const summary=document.getElementById("summary");
+    summary.style.display="block";
+    summaryText.innerText=`Bus: ${buses[i].name}
+Price: ₹${buses[i].price}`;
+}
+</script>
+
+</body>
+</html>
